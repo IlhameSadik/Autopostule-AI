@@ -12,7 +12,6 @@ const navItems = [
   { href: "/dashboard", label: "Dashboard" },
   { href: "/resume-analysis", label: "Resume analysis" },
   { href: "/jobs", label: "Jobs" },
-  { href: "/tracker", label: "Tracker" },
 ];
 
 export function AppShell({ title, subtitle, active, children }: AppShellProps) {

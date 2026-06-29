@@ -82,21 +82,18 @@ export const testimonials = [
 ];
 
 export const resumeInsights = {
-  skills: ["React", "TypeScript", "FastAPI", "PostgreSQL", "Tailwind CSS", "SQL", "Git"],
-  softSkills: ["Communication", "Problem solving", "Teamwork", "Adaptability"],
-  education: "BSc in Computer Science, 2024",
-  experience: [
-    "Frontend intern at Atlas Digital, 6 months",
-    "Freelance landing page projects for local businesses",
-  ],
-  languages: ["Arabic", "French", "English"],
-  location: "Casablanca, Morocco",
-  seniority: "Junior / Entry level",
+  skills: [],
+  softSkills: [],
+  education: " ",
+  experience: [" "],
+  languages: [],
+  location: " ",
+  seniority: " ",
 };
 
 export const matchCandidates: JobMatch[] = [
   {
-    id: "job_001",
+    id: "",
     title: "Junior Full-Stack Developer",
     company: "Nova Maroc",
     source: "Rekrute",

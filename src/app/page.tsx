@@ -22,11 +22,9 @@ export default async function Home() {
           </div>
           <div className="flex  items-center dark:text-white gap-3">
             <ThemeToggle />
-            <Link href="/login" className="hidden rounded-full border border-border px-4 py-2 text-sm font-medium  md:inline-flex">
-              Login
-            </Link>
+            
             <p className=" text-white "><Link href="/dashboard" className="rounded-full bg-slate-950  px-4 py-2 text-sm font-medium text-white shadow-lg shadow-slate-950/20 dark:bg-sky-500">
-              Open dashboard
+              Get started
             </Link></p>
           </div>
         </header>
@@ -48,12 +46,10 @@ export default async function Home() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <Link href="/register" className="rounded-full bg-sky-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-sky-500/20 transition hover:-translate-y-0.5">
+              <Link href="/dashboard" className="rounded-full bg-sky-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-sky-500/20 transition hover:-translate-y-0.5">
                 Start free
               </Link>
-              <Link href="#features" className="rounded-full border border-border bg-white/70 px-6 py-3 text-sm font-semibold text-foreground transition hover:bg-white dark:bg-slate-950/60 dark:hover:bg-slate-900">
-                Explore features
-              </Link>
+              
             </div>
 
             <div className="flex flex-wrap gap-2">
@@ -184,7 +180,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 pb-24 sm:px-6 lg:px-8">
+      {/* <section className="mx-auto max-w-7xl px-4 pb-24 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Pricing"
           title="Simple plans for individual seekers and placement teams."
@@ -208,7 +204,7 @@ export default async function Home() {
             </article>
           ))}
         </div>
-      </section>
+      </section> */}
 
       <section className="mx-auto max-w-7xl px-4 pb-24 sm:px-6 lg:px-8">
         <div className="glass-panel-strong rounded-[36px] px-6 py-10 text-center md:px-10">
@@ -219,14 +215,14 @@ export default async function Home() {
           <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-600 dark:text-slate-300">
             Upload a CV, review the analysis, rank opportunities, and let the platform draft applications that sound like you.
           </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
+          {/* <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link href="/register" className="rounded-full bg-sky-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-sky-500/20">
               Create account
             </Link>
             <Link href="/dashboard" className="rounded-full border border-border bg-white/80  px-6 py-3 text-sm font-semibold text-foreground dark:bg-slate-950/60">
               View dashboard
             </Link>
-          </div>
+          </div> */}
         </div>
       </section>
     </main>

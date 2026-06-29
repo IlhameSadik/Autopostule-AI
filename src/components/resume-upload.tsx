@@ -2,14 +2,7 @@
 
 import type { ChangeEvent } from "react";
 import { useState } from "react";
-import type { ResumeAnalysis } from "@/lib/api";
-
-type ResumeUploadResponse = {
-  filename: string;
-  message: string;
-  analysis: ResumeAnalysis;
-};
-
+import type { ResumeWebhookResponse } from "@/lib/types";
 type UploadState = {
   fileName: string;
   message: string;
@@ -17,7 +10,7 @@ type UploadState = {
 };
 
 type ResumeUploadProps = {
-  onAnalyzed: (analysis: ResumeAnalysis) => void;
+  onAnalyzed: (data: ResumeWebhookResponse) => void;
 };
 
 export function ResumeUpload({ onAnalyzed }: ResumeUploadProps) {
@@ -32,7 +25,6 @@ export function ResumeUpload({ onAnalyzed }: ResumeUploadProps) {
 
     if (!file) return;
 
-    // ✅ validation PDF
     if (file.type !== "application/pdf") {
       setUpload({
         fileName: file.name,
@@ -52,8 +44,7 @@ export function ResumeUpload({ onAnalyzed }: ResumeUploadProps) {
     formData.append("file", file);
 
     const N8N_WEBHOOK_URL =
-      process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL ??
-      "https://nezhapp.app.n8n.cloud/webhook-test/resume-upload";
+      process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL!;
 
     try {
       const response = await fetch(N8N_WEBHOOK_URL, {
@@ -65,16 +56,28 @@ export function ResumeUpload({ onAnalyzed }: ResumeUploadProps) {
         throw new Error("Webhook request failed");
       }
 
-      const result = (await response.json()) as ResumeUploadResponse;
+  const result = await response.json();
+
+console.log("Webhook response:", result);
+console.log("Is array:", Array.isArray(result));
+
+const data = Array.isArray(result) ? result[0] : result;
+
+console.log("Data:", data);
+
+if (!data) {
+  throw new Error("Webhook returned no data");
+}
+// Sauvegarder le JSON
+localStorage.setItem("resumeData", JSON.stringify(data));
+
+onAnalyzed(data);
 
       setUpload({
-        fileName: result.filename,
-        message: result.message,
+        fileName: file.name,
+        message: "CV analyzed successfully.",
         status: "ready",
       });
-
-      // ✅ send analysis to parent component
-      onAnalyzed(result.analysis);
     } catch (error) {
       console.error(error);
 
@@ -96,13 +99,12 @@ export function ResumeUpload({ onAnalyzed }: ResumeUploadProps) {
 
   return (
     <div className="mt-4 rounded-[28px] border border-dashed border-sky-300 bg-sky-500/5 p-6 dark:border-sky-500/30 dark:bg-sky-500/10">
-      
-      {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <p className="text-lg font-semibold text-foreground">
             {upload.fileName}
           </p>
+
           <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
             {upload.message}
           </p>
@@ -110,6 +112,7 @@ export function ResumeUpload({ onAnalyzed }: ResumeUploadProps) {
 
         <label className="inline-flex cursor-pointer items-center justify-center rounded-2xl bg-slate-950 px-4 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 dark:bg-sky-500">
           Upload CV
+
           <input
             type="file"
             accept="application/pdf"
@@ -119,7 +122,6 @@ export function ResumeUpload({ onAnalyzed }: ResumeUploadProps) {
         </label>
       </div>
 
-      {/* Progress bar */}
       <div className="mt-5 h-3 rounded-full bg-slate-200/80 dark:bg-slate-800">
         <div
           className="h-3 rounded-full bg-gradient-to-r from-sky-500 to-emerald-500 transition-all"
@@ -134,7 +136,6 @@ export function ResumeUpload({ onAnalyzed }: ResumeUploadProps) {
         />
       </div>
 
-      {/* Status */}
       <p className="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-sky-600 dark:text-sky-400">
         {statusLabel}
       </p>
