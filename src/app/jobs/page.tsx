@@ -32,9 +32,7 @@ export default function JobsPage() {
         location === "" ||
         job.job_location.toLowerCase().includes(location.toLowerCase());
 
-      const matchesType =
-        type === "All" ||
-        job.job_employment_type.toLowerCase() === type.toLowerCase();
+     const matchesType = true;
 
       return matchesSearch && matchesLocation && matchesType;
     });
